@@ -82,6 +82,39 @@ A personal stats and analytics overlay for Stake Mines:
 
 It is not a bot, not an auto-player, and not a guarantee of profit. Mines outcomes are determined by the game; this tool only helps you record and review what already appeared on the board.
 
+## 📥 Installation Instructions
+
+### Option 1: Load Unpacked Extension (Developer Mode)
+
+1. **Download the Repository**
+   * Click on the **Code** button at the top of this repository page and select **Download ZIP**, then extract the file.
+   * Alternatively, clone the repository via Git:
+     ```bash
+     git clone [https://github.com/Sach-1n/Stake-Mine-Tracker.git](https://github.com/Sach-1n/Stake-Mine-Tracker.git)
+     ```
+
+2. **Open Chrome Extensions Page**
+   * Open Google Chrome or any Chromium-based browser (Brave, Edge, Opera).
+   * Navigate to `chrome://extensions/` in your address bar.
+
+3. **Enable Developer Mode**
+   * Toggle the **Developer mode** switch in the top-right corner of the Extensions page.
+
+4. **Load the Extension**
+   * Click the **Load unpacked** button that appears in the top-left menu.
+   * Select the `extension_code` folder from the extracted repository files.
+
+5. **Pin the Extension**
+   * Click the puzzle piece icon (Extensions) in your browser toolbar and pin **Stake Mines Tracker** for easy access.
+
+---
+
+### Option 2: Chrome Web Store
+
+1. Visit the [Stake Mines Tracker Chrome Web Store Listing]
+2. Click **Add to Chrome**.
+3. Confirm the prompt by clicking **Add extension**.
+
 ⚠️ DISCLAIMER
 
 Stake Mines Tracker is an unofficial fan-made tool and is not affiliated with, endorsed by, or sponsored by Stake or its operators. Use responsibly. Gambling can be addictive—only play with money you can afford to lose, and follow local laws and Stake’s terms of service.
