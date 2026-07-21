@@ -1,0 +1,117 @@
+{
+  "manifest_version": 3,
+  "name": "Stake Mines Tracker",
+  "version": "1.0",
+  "description": "Tracks revealed mine/diamond tiles on Stake Mines and builds positional stats across your bets.",
+  "permissions": ["storage"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "host_permissions": [
+    "*://stake.com/*",
+    "*://*.stake.com/*",
+    "*://stake.ac/*",
+    "*://*.stake.ac/*",
+    "*://stake.bet/*",
+    "*://*.stake.bet/*",
+    "*://stake.games/*",
+    "*://*.stake.games/*",
+    "*://stake.pet/*",
+    "*://*.stake.pet/*",
+    "*://stake.mba/*",
+    "*://*.stake.mba/*",
+    "*://stake.jp/*",
+    "*://*.stake.jp/*",
+    "*://stake.bz/*",
+    "*://*.stake.bz/*",
+    "*://stake.ceo/*",
+    "*://*.stake.ceo/*",
+    "*://stake.krd/*",
+    "*://*.stake.krd/*"
+  ],
+  "optional_host_permissions": [
+    "https://*/*",
+    "http://*/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Stake Mines Tracker",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://stake.com/*",
+        "*://*.stake.com/*",
+        "*://stake.ac/*",
+        "*://*.stake.ac/*",
+        "*://stake.bet/*",
+        "*://*.stake.bet/*",
+        "*://stake.games/*",
+        "*://*.stake.games/*",
+        "*://stake.pet/*",
+        "*://*.stake.pet/*",
+        "*://stake.mba/*",
+        "*://*.stake.mba/*",
+        "*://stake.jp/*",
+        "*://*.stake.jp/*",
+        "*://stake.bz/*",
+        "*://*.stake.bz/*",
+        "*://stake.ceo/*",
+        "*://*.stake.ceo/*",
+        "*://stake.krd/*",
+        "*://*.stake.krd/*"
+      ],
+      "js": ["ads-config.js", "ads.js", "content.js"],
+      "css": ["content.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "ad-frame.html",
+        "ads-config.js",
+        "ads.js",
+        "icons/icon.svg",
+        "icons/icon16.png",
+        "icons/icon32.png",
+        "icons/icon48.png",
+        "icons/icon128.png"
+      ],
+      "matches": [
+        "*://stake.com/*",
+        "*://*.stake.com/*",
+        "*://stake.ac/*",
+        "*://*.stake.ac/*",
+        "*://stake.bet/*",
+        "*://*.stake.bet/*",
+        "*://stake.games/*",
+        "*://*.stake.games/*",
+        "*://stake.pet/*",
+        "*://*.stake.pet/*",
+        "*://stake.mba/*",
+        "*://*.stake.mba/*",
+        "*://stake.jp/*",
+        "*://*.stake.jp/*",
+        "*://stake.bz/*",
+        "*://*.stake.bz/*",
+        "*://stake.ceo/*",
+        "*://*.stake.ceo/*",
+        "*://stake.krd/*",
+        "*://*.stake.krd/*"
+      ]
+    }
+  ]
+}

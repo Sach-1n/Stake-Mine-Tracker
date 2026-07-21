@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Support</title>
+    <style>
+      html,
+      body {
+        margin: 0;
+        padding: 8px;
+        background: transparent;
+        font-family: ui-sans-serif, system-ui, sans-serif;
+      }
+      .mt-support-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        min-height: 42px;
+        padding: 10px 14px;
+        border-radius: 10px;
+        border: 1px solid rgba(167, 139, 250, 0.45);
+        background: linear-gradient(135deg, #6366f1, #a855f7);
+        color: #f8fafc;
+        font-weight: 700;
+        font-size: 13px;
+        text-decoration: none;
+      }
+      .mt-support-sub {
+        text-align: center;
+        font-size: 10px;
+        color: #94a3b8;
+        margin-top: 6px;
+      }
+    </style>
+  </head>
+  <body>
+    <div data-mt-ad-slot>
+      <div data-mt-ad-mount></div>
+    </div>
+    <script src="ads-config.js"></script>
+    <script src="ads.js"></script>
+    <script>
+      MinesTrackerAds.renderAdSlot(document.querySelector("[data-mt-ad-mount]"), {
+        surface: "panel",
+      });
+    </script>
+  </body>
+</html>

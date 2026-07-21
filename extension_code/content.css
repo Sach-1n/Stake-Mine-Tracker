@@ -1,0 +1,558 @@
+#mines-tracker-root {
+  --mt-bg: #0f172a;
+  --mt-bg-2: #1e293b;
+  --mt-border: rgba(148, 163, 184, 0.22);
+  --mt-text: #e2e8f0;
+  --mt-muted: #94a3b8;
+  --mt-gem: #22d3ee;
+  --mt-mine: #f87171;
+  --mt-accent: #a78bfa;
+  --mt-shadow: 0 18px 50px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.04);
+
+  position: fixed;
+  top: 72px;
+  right: 18px;
+  z-index: 2147483646;
+  width: 360px;
+  max-width: calc(100vw - 24px);
+  max-height: calc(100vh - 36px);
+  display: flex;
+  flex-direction: column;
+  color: var(--mt-text);
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+  font-size: 12px;
+  line-height: 1.35;
+  background: linear-gradient(165deg, rgba(30, 41, 59, 0.97), rgba(15, 23, 42, 0.98));
+  border: 1px solid var(--mt-border);
+  border-radius: 14px;
+  box-shadow: var(--mt-shadow);
+  backdrop-filter: blur(10px);
+  overflow: hidden;
+  user-select: none;
+}
+
+#mines-tracker-root.mt-hidden {
+  display: none !important;
+}
+
+#mines-tracker-root.mt-minimized .mt-body {
+  display: none;
+}
+
+#mines-tracker-root.mt-minimized {
+  width: 280px;
+}
+
+#mines-tracker-root * {
+  box-sizing: border-box;
+}
+
+#mines-tracker-root .mt-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 12px 10px;
+  background: linear-gradient(180deg, rgba(167, 139, 250, 0.12), transparent);
+  border-bottom: 1px solid var(--mt-border);
+  cursor: grab;
+}
+
+#mines-tracker-root .mt-header:active {
+  cursor: grabbing;
+}
+
+#mines-tracker-root .mt-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+#mines-tracker-root .mt-logo {
+  width: 32px;
+  height: 32px;
+  display: block;
+  flex: 0 0 auto;
+  object-fit: contain;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  filter: drop-shadow(0 1px 4px rgba(0, 255, 127, 0.28));
+}
+
+#mines-tracker-root .mt-name {
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.01em;
+}
+
+#mines-tracker-root .mt-status {
+  color: var(--mt-muted);
+  font-size: 11px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 220px;
+}
+
+#mines-tracker-root .mt-actions {
+  display: flex;
+  gap: 4px;
+  flex: 0 0 auto;
+}
+
+#mines-tracker-root .mt-btn {
+  appearance: none;
+  border: 1px solid var(--mt-border);
+  background: rgba(15, 23, 42, 0.7);
+  color: var(--mt-text);
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+}
+
+#mines-tracker-root .mt-btn:hover {
+  background: rgba(51, 65, 85, 0.9);
+  border-color: rgba(167, 139, 250, 0.45);
+}
+
+#mines-tracker-root .mt-btn:active {
+  transform: scale(0.97);
+}
+
+#mines-tracker-root .mt-btn.mt-icon {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  color: var(--mt-muted);
+}
+
+#mines-tracker-root .mt-btn.mt-danger {
+  border-color: rgba(248, 113, 113, 0.4);
+  color: #fecaca;
+  background: rgba(127, 29, 29, 0.35);
+}
+
+#mines-tracker-root .mt-btn.mt-danger:hover {
+  background: rgba(153, 27, 27, 0.55);
+}
+
+#mines-tracker-root .mt-btn.mt-secondary {
+  color: #c4b5fd;
+}
+
+#mines-tracker-root .mt-body {
+  padding: 12px;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+#mines-tracker-root .mt-summary {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+#mines-tracker-root .mt-stat {
+  background: rgba(15, 23, 42, 0.65);
+  border: 1px solid var(--mt-border);
+  border-radius: 10px;
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+#mines-tracker-root .mt-stat.mt-gem {
+  border-color: rgba(34, 211, 238, 0.28);
+}
+
+#mines-tracker-root .mt-stat.mt-mine {
+  border-color: rgba(248, 113, 113, 0.28);
+}
+
+#mines-tracker-root .mt-stat-label {
+  color: var(--mt-muted);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+#mines-tracker-root .mt-stat-value {
+  font-weight: 700;
+  font-size: 14px;
+}
+
+#mines-tracker-root .mt-grid-label {
+  color: var(--mt-muted);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+
+#mines-tracker-root .mt-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+}
+
+#mines-tracker-root .mt-cell {
+  aspect-ratio: 1;
+  border-radius: 9px;
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  padding: 4px 2px;
+  min-height: 54px;
+  transition: box-shadow 0.15s ease, transform 0.15s ease;
+}
+
+#mines-tracker-root .mt-cell:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.25);
+}
+
+#mines-tracker-root .mt-cell.mt-live-gem {
+  box-shadow: 0 0 0 2px rgba(34, 211, 238, 0.75);
+}
+
+#mines-tracker-root .mt-cell.mt-live-mine {
+  box-shadow: 0 0 0 2px rgba(248, 113, 113, 0.8);
+}
+
+#mines-tracker-root .mt-cell-pos {
+  font-size: 10px;
+  color: var(--mt-muted);
+  font-weight: 600;
+}
+
+#mines-tracker-root .mt-cell-counts {
+  font-weight: 700;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+#mines-tracker-root .mt-c-gem {
+  color: var(--mt-gem);
+}
+
+#mines-tracker-root .mt-c-mine {
+  color: var(--mt-mine);
+}
+
+#mines-tracker-root .mt-sep {
+  color: var(--mt-muted);
+  margin: 0 1px;
+}
+
+#mines-tracker-root .mt-cell-pct {
+  font-size: 10px;
+  color: #cbd5e1;
+  font-weight: 600;
+}
+
+#mines-tracker-root .mt-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+#mines-tracker-root .mt-chip {
+  border-radius: 999px;
+  padding: 3px 8px;
+  font-size: 11px;
+  font-weight: 600;
+  border: 1px solid var(--mt-border);
+  background: rgba(15, 23, 42, 0.7);
+}
+
+#mines-tracker-root .mt-chip-gem {
+  border-color: rgba(34, 211, 238, 0.35);
+  color: #a5f3fc;
+}
+
+#mines-tracker-root .mt-chip-mine {
+  border-color: rgba(248, 113, 113, 0.35);
+  color: #fecaca;
+}
+
+#mines-tracker-root .mt-muted {
+  color: var(--mt-muted);
+  font-size: 11px;
+}
+
+#mines-tracker-root .mt-history {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 160px;
+  overflow: auto;
+  padding-right: 2px;
+}
+
+#mines-tracker-root .mt-hist-row {
+  background: rgba(15, 23, 42, 0.55);
+  border: 1px solid var(--mt-border);
+  border-radius: 9px;
+  padding: 7px 9px;
+}
+
+#mines-tracker-root .mt-hist-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+#mines-tracker-root .mt-hist-idx {
+  font-weight: 700;
+  color: #c4b5fd;
+}
+
+#mines-tracker-root .mt-hist-result {
+  text-transform: uppercase;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  padding: 2px 6px;
+  border-radius: 999px;
+  border: 1px solid var(--mt-border);
+}
+
+#mines-tracker-root .mt-res-bust {
+  color: #fecaca;
+  border-color: rgba(248, 113, 113, 0.4);
+  background: rgba(127, 29, 29, 0.25);
+}
+
+#mines-tracker-root .mt-res-cash {
+  color: #a5f3fc;
+  border-color: rgba(34, 211, 238, 0.4);
+  background: rgba(14, 116, 144, 0.25);
+}
+
+#mines-tracker-root .mt-res-other {
+  color: #e2e8f0;
+}
+
+#mines-tracker-root .mt-hist-counts {
+  margin-left: auto;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+#mines-tracker-root .mt-hist-meta {
+  margin-top: 3px;
+  color: var(--mt-muted);
+  font-size: 10px;
+}
+
+#mines-tracker-root .mt-options {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+#mines-tracker-root .mt-btn.mt-toggle {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  text-align: left;
+  border-color: rgba(148, 163, 184, 0.28);
+  background: rgba(15, 23, 42, 0.75);
+  color: var(--mt-muted);
+  font-weight: 600;
+}
+
+#mines-tracker-root .mt-toggle-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  flex: 0 0 auto;
+  background: #64748b;
+  box-shadow: 0 0 0 3px rgba(100, 116, 139, 0.2);
+}
+
+#mines-tracker-root .mt-btn.mt-toggle.mt-toggle-on {
+  border-color: rgba(52, 211, 153, 0.55);
+  background: rgba(6, 78, 59, 0.4);
+  color: #a7f3d0;
+}
+
+#mines-tracker-root .mt-btn.mt-toggle.mt-toggle-on .mt-toggle-dot {
+  background: #34d399;
+  box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.28);
+}
+
+#mines-tracker-root .mt-footer {
+  display: flex;
+  gap: 8px;
+  padding-top: 2px;
+}
+
+#mines-tracker-root .mt-footer .mt-btn {
+  flex: 1;
+}
+
+/* ── Support the developer (panel + page) ────────────────────── */
+.mt-support-wrap {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+}
+
+.mt-support-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 42px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(167, 139, 250, 0.45);
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.95), rgba(168, 85, 247, 0.9));
+  color: #f8fafc !important;
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.01em;
+  text-decoration: none !important;
+  text-align: center;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(99, 102, 241, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.12s ease;
+}
+
+.mt-support-btn:hover {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px rgba(99, 102, 241, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+.mt-support-btn:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.mt-support-btn.mt-support-btn-unconfigured {
+  opacity: 0.75;
+  border-style: dashed;
+  cursor: not-allowed;
+  filter: grayscale(0.15);
+}
+
+.mt-support-sub {
+  text-align: center;
+  font-size: 10px;
+  color: #94a3b8;
+  line-height: 1.3;
+}
+
+#mines-tracker-root .mt-ad-slot.mt-support-slot,
+#mines-tracker-page-ad .mt-ad-slot.mt-support-slot {
+  border: none;
+  background: transparent;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+#mines-tracker-root .mt-ad-slot[data-mt-ad-active="false"],
+#mines-tracker-page-ad .mt-ad-slot[data-mt-ad-active="false"] {
+  display: none !important;
+}
+
+#mines-tracker-root .mt-ad-mount,
+#mines-tracker-page-ad .mt-ad-mount {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 0;
+}
+
+/* Fixed page support bar */
+#mines-tracker-page-ad {
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2147483645;
+  width: min(360px, calc(100vw - 24px));
+  pointer-events: none;
+}
+
+#mines-tracker-page-ad[data-position="bottom"] {
+  bottom: 16px;
+}
+
+#mines-tracker-page-ad[data-position="top"] {
+  top: 16px;
+}
+
+#mines-tracker-page-ad.mt-hidden {
+  display: none !important;
+}
+
+#mines-tracker-page-ad .mt-page-ad-inner {
+  position: relative;
+  pointer-events: auto;
+  background: linear-gradient(165deg, rgba(30, 41, 59, 0.97), rgba(15, 23, 42, 0.98));
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  border-radius: 14px;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.04);
+  padding: 12px 36px 12px 12px;
+  backdrop-filter: blur(10px);
+}
+
+#mines-tracker-page-ad .mt-page-ad-close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 24px;
+  height: 24px;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  border-radius: 8px;
+  background: rgba(15, 23, 42, 0.75);
+  color: #94a3b8;
+  font-size: 11px;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  line-height: 1;
+}
+
+#mines-tracker-page-ad .mt-page-ad-close:hover {
+  color: #e2e8f0;
+  border-color: rgba(167, 139, 250, 0.45);
+}
+
+/* Scrollbars inside panel */
+#mines-tracker-root .mt-body::-webkit-scrollbar,
+#mines-tracker-root .mt-history::-webkit-scrollbar {
+  width: 6px;
+}
+
+#mines-tracker-root .mt-body::-webkit-scrollbar-thumb,
+#mines-tracker-root .mt-history::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.35);
+  border-radius: 999px;
+}
